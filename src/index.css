@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-gold-50: #fdfaf3;
+  --color-gold-100: #f7eecf;
+  --color-gold-200: #eed79e;
+  --color-gold-300: #e3bd69;
+  --color-gold-400: #d7a140;
+  --color-gold-500: #C5A059; /* Immersive Gold */
+  --color-gold-600: #a98341;
+  --color-gold-700: #8E6F3E; /* Immersive Bronze */
+  --color-gold-800: #6d522f;
+  --color-gold-900: #4f3b23;
+  --color-gold-accent: #C5A059; /* Immersive Gold Accent */
+  
+  --color-dark-bg: #050505; /* Immersive UI Dark Base */
+  --color-dark-card: #0d0d0e;
+  --color-dark-border: #1a1a1c;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #1c1c1e;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C5A059;
+}
+
+/* Custom styles for high-end feel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(197, 160, 89, 0.50);
+  box-shadow: 0 0 30px rgba(197, 160, 89, 0.15);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #ffffff 10%, #C5A059 60%, #8E6F3E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #C5A059 0%, #8E6F3E 100%);
+}
+
+.gold-glow {
+  box-shadow: 0 0 40px rgba(197, 160, 89, 0.15);
+}
+
+.dark-glow {
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.85);
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+  background-color: #050505;
+  color: #f3f4f6;
+  overflow-x: hidden;
+}
+
+/* Base style resets */
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Infinite Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Infinite Logotypes */
+@keyframes marquee-logos {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-33.33%); }
+}
+
+.animate-marquee-logos {
+  display: flex;
+  width: max-content;
+  animation: marquee-logos 25s linear infinite;
+}
+
+/* Custom masonry utility */
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-gap: 24px;
+}
